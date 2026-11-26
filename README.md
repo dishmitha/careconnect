@@ -6,6 +6,14 @@ Care Connect is a centralized healthcare appointment management backend designed
 
 The platform allows patients and pet owners to book appointments, while doctors, veterinarians, receptionists and administrators manage clinic operations through role-based access.
 
+
+## Live Deployment
+
+**Backend API:** https://careconnect-backend-hm0p.onrender.com/
+
+**Swagger API Documentation:** https://careconnect-backend-hm0p.onrender.com/docs
+
+
 ## Features
 
 - User registration and JWT authentication
