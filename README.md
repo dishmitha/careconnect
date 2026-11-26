@@ -53,8 +53,6 @@ Care Connect/
 │   └── main.py
 │
 ├── migrations/
-├── venv/
-├── .env
 ├── .gitignore
 ├── alembic.ini
 ├── create_admin.py
