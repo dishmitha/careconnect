@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 # Database
@@ -12,7 +13,6 @@ from app.models.staff import Staff
 from app.models.appointment import Appointment
 from app.models.patient import Patient
 from app.models.pet import Pet
-
 
 # Authentication and permissions
 from app.utils.dependencies import get_current_user
@@ -41,6 +41,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# CORS Configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://careconnect-frontend.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Register all routers
 app.include_router(auth.router)
@@ -57,6 +68,8 @@ app.include_router(doctor.router)
 app.include_router(medical_records.router)
 app.include_router(admin.router)
 app.include_router(agent.router)
+
+
 # Home endpoint
 @app.get("/")
 def home():
@@ -101,11 +114,8 @@ def admin_dashboard(
 
         "statistics": {
             "total_users": db.query(User).count(),
-
             "total_clinics": db.query(Clinic).count(),
-
             "total_staff": db.query(Staff).count(),
-
             "total_appointments": db.query(Appointment).count(),
 
             "confirmed_appointments": db.query(Appointment).filter(
@@ -117,7 +127,6 @@ def admin_dashboard(
             ).count(),
 
             "total_patients": db.query(Patient).count(),
-
             "total_pets": db.query(Pet).count()
         }
     }
