@@ -7,6 +7,7 @@ from app.models.user import User
 from app.schemas.user import UserCreate, UserLogin, UserResponse
 from app.services.auth_service import register_user
 from app.utils.security import verify_password, create_access_token
+from app.utils.dependencies import get_current_user
 
 
 router = APIRouter(
@@ -65,4 +66,18 @@ def login(
     return {
         "access_token": access_token,
         "token_type": "bearer"
+    }
+
+
+# Get Logged-in User Details
+@router.get("/me")
+def get_logged_in_user(
+    current_user: User = Depends(get_current_user)
+):
+    return {
+        "id": current_user.id,
+        "full_name": current_user.full_name,
+        "email": current_user.email,
+        "role_id": current_user.role_id,
+        "role": current_user.role.name
     }
